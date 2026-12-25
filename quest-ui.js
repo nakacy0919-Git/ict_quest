@@ -76,7 +76,9 @@ const originalOpen=openMission;
 openMission=function(mid){
   const same=lastMission===mid&&$('#missionModal').classList.contains('open');
   if(!same)selectedMissionTab=0;
+  const missionBody=$('#mmBody');missionBody.classList.remove('q-mission-ready');
   originalOpen(mid);lastMission=mid;
+  try {
   const m=DB.missions.find(x=>x.id===mid), body=$('#mmBody'), nodes=Array.from(body.children);
   const visual=body.querySelector('.mm-visual-strip'), situation=body.querySelector('.mm-sit-card'), info=body.querySelector('.mm-info-grid'), task=body.querySelector('.mm-task-card');
   const prompt=$('#mmCopyPrompt')?.closest('.box');
@@ -98,7 +100,13 @@ openMission=function(mid){
   const idx=ordered.indexOf(mid);const back=btn('← 前のミッション',()=>openMission(ordered[idx-1]));back.disabled=idx<=0;
   const next=btn('次のミッション →',()=>openMission(ordered[idx+1]));next.disabled=idx<0||idx>=ordered.length-1;
   const jump=btn(selectedMissionTab===0?'操作手順へ →':selectedMissionTab===1?'記録・クリアへ →':'ミッション内容へ',()=>select(selectedMissionTab===0?1:selectedMissionTab===1?2:0),'btn btn-primary btn-sm q-mission-jump');
-  nav.append(back,el('span','q-sub',(idx+1)+' / '+ordered.length),jump,next);body.append(nav);
+  nav.append(back,el('span','q-sub',(idx+1)+' / '+ordered.length),jump,next);body.append(nav);body.classList.add('q-mission-ready');
+  } catch(error) {
+    // Keep the original, fully functional mission detail if the view enhancement fails.
+    console.error('Mission layout enhancement failed:',error);
+    missionBody.classList.remove('q-mission-ready');
+    originalOpen(mid);
+  }
 };
 const oldPrompts=renderPrompts;
 renderPrompts=function(){oldPrompts();$$('#promptGrid .pm-card').forEach(card=>{const pre=card.querySelector('.pm-pre');const details=el('details','q-prompt-details');details.append(el('summary','','プロンプト全文を見る'));pre.before(details);details.append(pre);});pageGrid($('#promptGrid'),'prompt',[currentPromptCat,currentPromptSearch].join('|'));};

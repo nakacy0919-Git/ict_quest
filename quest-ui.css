@@ -97,3 +97,11 @@ body{background:var(--bg);font-weight:500;line-height:1.5}
  .q-mobile-more{position:fixed;right:10px;bottom:66px;z-index:75;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #d7e0ea;border-radius:12px;padding:9px;box-shadow:0 8px 24px #10243c30;min-width:170px}
  .q-mobile-more .btn{justify-content:center}
 }
+
+/* Mission dialog: give the flex layout a definite height. The content must never collapse. */
+#missionModal>.modal{height: min(760px, calc(100vh - 24px));height:min(760px, calc(100dvh - 24px));min-height:0}
+#mmBody{flex:1 1 auto;min-height:0;overflow:auto;display:block}
+#mmBody.q-mission-ready{display:flex;overflow:hidden}
+#mmBody.q-mission-ready>.q-mission-panel{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
+#mmBody.q-mission-ready>.q-tabs,#mmBody.q-mission-ready>.q-mission-nav{flex:0 0 auto}
+@media(max-width:680px){#missionModal>.modal{height:calc(100vh - 10px);height:calc(100dvh - 10px);max-height:calc(100dvh - 10px)}}
