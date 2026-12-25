@@ -71,41 +71,120 @@ function mkTabs(parent,labels,panels,initial=0,onChange){
   function select(i){panels.forEach((p,j)=>{p.hidden=j!==i;});controls.forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));if(onChange)onChange(i);}
   parent.prepend(tabs);select(initial);return select;
 }
+// Mission detail: preserve original controls, place them in purpose-based panels.
+const classroomExamples={
+"01":["英文・例文・日本語訳を1枚のWordプリントにまとめる。","読解本文・設問・授業指示を順番に貼り付け、配布教材を作る。"],
+"02":["英文の段落や会話文を並べ替え、語順整序課題を作る。","作文の段落や説明文の構成を入れ替え、推敲の見本を作る。"],
+"03":["英文プリント編集で誤って消した単語をすぐに復元する。","作文添削中の削除・書式変更を元に戻し、原文を守る。"],
+"04":["単元別に授業スライド・音声・テストを整理する。","学年や単元ごとに教材・配布用・評価用のフォルダを作る。"],
+"05":["ダウンロードしたリスニング音源を単元・日付で管理する。","漢字テストや読解プリントのファイル名を統一する。"],
+"06":["左に英文やAI、右にWordを置いて語彙プリントを作る。","左に本文資料、右にWordを置いて読解設問を作る。"],
+"13":["長文から特定の単語・文法表現を一瞬で探す。","説明文からキーワードや登場人物名を素早く探す。"],
+"14":["教材内の年度・人名・単語表記を一括で直す。","指示文の表記ゆれや誤字を文書内でまとめて修正する。"],
+"15":["オンライン辞書の発音記号や英文の図表を教材に貼る。","漢字の書き順や資料の必要部分だけを切り抜いて示す。"],
+"16":["紙の英文プリントを編集できるテキストに変える。","紙の作文や読解資料を文字データにし、再利用する。"],
+"23":["長文から授業で扱う重要英単語を抽出する。","説明文から難しい語句を抜き出し、語彙学習に使う。"],
+"24":["単語・品詞・意味・例文をまとめた語彙表を作る。","難語・意味・用例の一覧を作り、日本語学習を支援する。"],
+"25":["本文の重要語句を4択の復習問題に変える。","漢字・語彙・読解の確認問題を4択で用意する。"],
+"26":["AIの語彙問題をExcelに一括貼り付けし、問題表を作る。","漢字・語句と意味の一覧をスプレッドシートにまとめる。"],
+"27":["文法や選択肢、正解番号を確認して誤答を修正する。","読み・意味・本文根拠を照合し、誤った解答を防ぐ。"],
+"28":["同じ長文から穴埋め・内容理解・整序問題を作る。","同じ説明文から要約・語彙・理由説明の問題を作る。"],
+"37":["人物や物の写真から背景を除き、英単語カードにする。","写真から不要な背景を除き、説明用の図版を作る。"],
+"38":["加工したイラストを英会話・語彙プリントに配置する。","図版を読解資料や語彙プリントに配置する。"],
+"39":["長い教材PDFから今日使うページだけを配布する。","複数ページの資料から読解に必要な部分を抽出する。"],
+"40":["語彙プリントと読解プリントを1つのPDFにまとめる。","本文・設問・解答などを配布用PDFとしてまとめる。"],
+"43":["完成した英文ワークシートをレイアウトを保ったPDFにする。","作文・読解教材を印刷・配布しやすいPDFにする。"],
+"45":["作成済み4択問題をクイズサービスで授業の復習に使う。","漢字・語彙の確認問題をゲーム形式で練習する。"],
+"46":["新しい単語や文法問題を既存クイズに追加する。","新しい漢字・語彙問題を既存の問題集に追加する。"],
+"47":["学習者側でクイズを解き、難易度や正解設定を確認する。","他の先生のクイズを試し、問題の分かりやすさを確認する。"],
+"48":["英語の音読・シャドーイング素材を作り練習に使う。","日本語学習者向けの読み上げ・音読素材を用意する。"],
+"51":["クイズや英文教材を閲覧専用リンクで生徒に届ける。","配布教材を誤編集されない閲覧用リンクで共有する。"],
+"53":["新しい長文をAIでクイズ化し、授業冒頭の復習に使う。","新しい読解本文から授業の理解度確認クイズを作る。"],
+"54":["図版付きの語彙・読解ワークシートを仕上げる。","図解や写真を使った読解・語彙プリントを仕上げる。"],
+"55":["完成した英語教材を単元別フォルダへPDF保存する。","完成した国語教材を所定のフォルダに整理して保存する。"],
+"56":["作ったクイズや配布資料を講師や同僚と共有する。","完成した読解教材を共有し、別の授業でも再利用する。"]
+};
 let selectedMissionTab=0,lastMission=null;
 const originalOpen=openMission;
+const simReturn=el('div','q-sim-return');
+simReturn.hidden=true;$('#view-sims').prepend(simReturn);
+function showSimReturn(mid,stage,required){
+  simReturn.replaceChildren(el('span','','ミッション M'+esc(mid)+' の操作実演'),btn('ミッションへ戻る',()=>{simReturn.hidden=true;switchView('stages');showList(stage,required?'must':'all');openMission(mid)},'btn btn-primary btn-sm'));
+  simReturn.hidden=false;
+}
+const switchWithReturn=switchView;
+switchView=function(name){simReturn.hidden=true;switchWithReturn(name);};
 openMission=function(mid){
   const same=lastMission===mid&&$('#missionModal').classList.contains('open');
   if(!same)selectedMissionTab=0;
-  const missionBody=$('#mmBody');missionBody.classList.remove('q-mission-ready');
+  const body=$('#mmBody');body.classList.remove('q-mission-ready');
   originalOpen(mid);lastMission=mid;
   try {
-  const m=DB.missions.find(x=>x.id===mid), body=$('#mmBody'), nodes=Array.from(body.children);
-  const visual=body.querySelector('.mm-visual-strip'), situation=body.querySelector('.mm-sit-card'), info=body.querySelector('.mm-info-grid'), task=body.querySelector('.mm-task-card');
-  const prompt=$('#mmCopyPrompt')?.closest('.box');
-  const actions=$('#mmToggleHint').parentElement,hint=$('#mmHintBox'), answer=$('#mmAnsBox'), timer=$('#mmTimerDisplay').closest('.box'), evalBox=$('#mmClear').closest('.box');
-  const overview=el('div','q-mission-panel q-mission-overview'), right=el('div','q-overview-right');
-  overview.append(visual,situation,right);right.append(info,task);
-  const practice=el('div','q-mission-panel');practice.append(actions,hint,answer);
-  if(prompt)practice.append(prompt);
-  const related=el('div','q-mission-panel');nodes.filter(n=>![visual,situation,info,task,prompt,actions,hint,answer,timer,evalBox].includes(n)).forEach(n=>related.append(n));
-  const video=situation.querySelector('.mm-vid-row');if(video)related.prepend(video.parentElement);
-  if(!related.children.length)related.append(el('p','q-sub','関連する小技はナビゲーションの「小技ネタ集」でも確認できます。'));
-  const record=el('div','q-mission-panel');record.append(timer,evalBox);
-  // Keep existing buttons and event listeners. Move the full step list into the dedicated practice panel.
-  answer.style.display='block';$('#mmToggleAns').hidden=true;
-  body.replaceChildren(overview,practice,record,related);
-  const select=mkTabs(body,['1. 何をする？','2. 操作手順・AI','3. 記録・クリア','関連小技・動画'],[overview,practice,record,related],selectedMissionTab,i=>{selectedMissionTab=i;const jump=body.querySelector('.q-mission-jump');if(jump)jump.textContent=i===0?'操作手順へ →':i===1?'記録・クリアへ →':'ミッション内容へ';});
-  const nav=el('div','q-mission-nav');
-  const ordered=missionItems.includes(mid)&&screen==='list'?missionItems:DB.missions.filter(x=>x.stage===m.stage).map(x=>x.id);
-  const idx=ordered.indexOf(mid);const back=btn('← 前のミッション',()=>openMission(ordered[idx-1]));back.disabled=idx<=0;
-  const next=btn('次のミッション →',()=>openMission(ordered[idx+1]));next.disabled=idx<0||idx>=ordered.length-1;
-  const jump=btn(selectedMissionTab===0?'操作手順へ →':selectedMissionTab===1?'記録・クリアへ →':'ミッション内容へ',()=>select(selectedMissionTab===0?1:selectedMissionTab===1?2:0),'btn btn-primary btn-sm q-mission-jump');
-  nav.append(back,el('span','q-sub',(idx+1)+' / '+ordered.length),jump,next);body.append(nav);body.classList.add('q-mission-ready');
-  } catch(error) {
-    // Keep the original, fully functional mission detail if the view enhancement fails.
+    // Resolve every required node while it is still connected. Never query the document for moved nodes.
+    const m=DB.missions.find(x=>x.id===mid), nodes=Array.from(body.children);
+    const required=(selector)=>{const node=body.querySelector(selector);if(!node)throw Error('Missing mission node '+selector);return node;};
+    const visual=required('.mm-visual-strip'), situation=required('.mm-sit-card'), info=required('.mm-info-grid'), task=required('.mm-task-card');
+    const hintButton=required('#mmToggleHint'),answerButton=required('#mmToggleAns'),simButton=required('#mmOpenSim'),zoomButton=required('#mmZoomAll');
+    const actions=hintButton.parentElement, hint=required('#mmHintBox'),answer=required('#mmAnsBox');
+    const timer=required('#mmTimerDisplay').closest('.box'),evalBox=required('#mmClear').closest('.box');
+    const prompt=body.querySelector('#mmCopyPrompt')?.closest('.box');
+    const situationsText=situation.querySelector('.mm-sit-title')?.parentElement;
+    const videoBlock=situation.querySelector('.mm-vid-row')?.parentElement;
+    if(!timer||!evalBox||!situationsText)throw Error('Incomplete mission layout');
+    const infoChips=Array.from(info.children);
+    const keys=visual.querySelector('.mm-key-row');
+    const overview=el('div','q-mission-panel q-mission-overview q-overview-v3');
+    const left=el('div','q-overview-left'),right=el('div','q-overview-right');
+    const image=el('div','q-visual-card','<h3>操作イメージ</h3>'+getMiniThumbSvg(m));
+    if(keys&&keys.textContent.trim())image.append(keys);
+    task.querySelector('div:first-child').textContent='今回の課題';
+    left.append(task,image);
+    const use=el('section','q-classroom-card','<h3>授業でこう使える</h3>');
+    const examples=classroomExamples[mid];
+    if(examples){
+      use.append(el('div','q-use-row','<span class="q-subject en">英語</span><p>'+esc(examples[0])+'</p>'),el('div','q-use-row','<span class="q-subject jp">国語・日本語</span><p>'+esc(examples[1])+'</p>'));
+    }else{
+      situationsText.querySelector('.mm-sit-title').hidden=true;
+      use.append(situationsText);
+    }
+    const materials=el('section','q-materials');
+    if(infoChips[0])use.append(infoChips[0]);
+    if(infoChips[1])materials.append(infoChips[1]);
+    right.append(use,materials);overview.append(left,right);
+    const practice=el('div','q-mission-panel q-practice-panel');
+    const instructions=el('div','q-practice-heading','<h3>実際に操作してみよう</h3><span>まずは手順を見ながら練習できます。</span>');
+    answerButton.hidden=true;answer.style.display='block';
+    hintButton.textContent='ヒントを見る';
+    simButton.textContent='操作実演を開く';zoomButton.textContent='投影用に拡大';
+    simButton.addEventListener('click',()=>showSimReturn(mid,m.stage,m.required));
+    const actionTools=el('div','q-teach-tools');actionTools.append(zoomButton,simButton);
+    // Separate external review link from the practice's action row.
+    const externalLink=actions.querySelector('a');
+    practice.append(instructions,visual,actions,hint,answer);
+    if(prompt)practice.append(prompt);
+    const related=el('div','q-mission-panel q-review-panel');
+    if(examples){
+      const further=el('details','q-further-use');further.append(el('summary','','その他の授業・校務での活用例'),situationsText);related.append(further);
+    }
+    nodes.filter(n=>![visual,situation,info,task,prompt,actions,hint,answer,timer,evalBox].includes(n)).forEach(n=>related.append(n));
+    if(videoBlock)related.append(videoBlock);
+    if(externalLink)related.append(externalLink);
+    const record=el('div','q-mission-panel q-record-panel','<h3>できた度と練習時間を記録する</h3>');
+    record.append(timer,evalBox);
+    body.replaceChildren(overview,practice,related,record);
+    const jump=btn('操作手順へ',()=>select(selectedMissionTab===0?1:selectedMissionTab===1?3:0),'btn btn-primary btn-sm q-mission-jump');
+    const labelJump=i=>i===0?'操作手順へ':i===1?'記録・クリアへ':'課題に戻る';
+    const select=mkTabs(body,['課題・授業活用','操作手順・AI','復習・動画','記録・クリア'],[overview,practice,related,record],selectedMissionTab,i=>{selectedMissionTab=i;jump.textContent=labelJump(i);});
+    const top=el('div','q-mission-top'),tabs=body.querySelector('.q-tabs');top.append(tabs,actionTools);body.prepend(top);
+    const nav=el('div','q-mission-nav');
+    const ordered=missionItems.includes(mid)&&screen==='list'?missionItems:DB.missions.filter(x=>x.stage===m.stage).map(x=>x.id);
+    const idx=ordered.indexOf(mid);const back=btn('← 前の課題',()=>openMission(ordered[idx-1]));back.disabled=idx<=0;
+    const next=btn('次の課題 →',()=>openMission(ordered[idx+1]));next.disabled=idx<0||idx>=ordered.length-1;
+    nav.append(back,el('span','q-sub',(idx+1)+' / '+ordered.length),jump,next);body.append(nav);
+    body.classList.add('q-mission-ready');
+  }catch(error){
     console.error('Mission layout enhancement failed:',error);
-    missionBody.classList.remove('q-mission-ready');
-    originalOpen(mid);
+    body.classList.remove('q-mission-ready');originalOpen(mid);
   }
 };
 const oldPrompts=renderPrompts;
