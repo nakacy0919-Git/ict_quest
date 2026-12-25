@@ -82,6 +82,47 @@ const qIconPaths={
 };
 function qIcon(n){return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${qIconPaths[n]||qIconPaths['文書']}"/></svg>`}
 function qFlow(m){const row=qVisualData[m.id];return `<div class="q-flow-diagram" style="${qStyle(m)}" aria-label="操作の流れ">${row.slice(0,3).map((v,i)=>{const [ic,lab]=v.split(':');return `<div class="q-flow-node"><span class="q-flow-icon">${qIcon(ic)}</span><span>${esc(lab)}</span></div>${i<2?'<span class="q-flow-arrow" aria-hidden="true">→</span>':''}`}).join('')}</div>`;}
+
+/* Direct downloads: original workshop assets extracted from the existing 45-file ZIP. */
+const qMaterialFiles={"10":[{"path":"practice/01_STAGE1_PC操作/001_コピー＆ペースト練習.docx","label":"複製練習用のWord文書"}],"12":[{"path":"ICT_QUEST_Practice_Files.zip","label":"教材セット一式（45ファイル）"}],"13":[{"path":"practice/02_STAGE2_検索置換_OCR/004_検索置換_英文.docx","label":"004_検索置換_英文.docx"},{"path":"practice/02_STAGE2_検索置換_OCR/005_検索置換_日本語.docx","label":"005_検索置換_日本語.docx"}],"14":[{"path":"practice/02_STAGE2_検索置換_OCR/004_検索置換_英文.docx","label":"004_検索置換_英文.docx"},{"path":"practice/02_STAGE2_検索置換_OCR/005_検索置換_日本語.docx","label":"005_検索置換_日本語.docx"}],"15":[{"path":"practice/新規Word文書.docx","label":"新規Word文書（空白）"}],"16":[{"path":"practice/02_STAGE2_検索置換_OCR/006_OCR_英語サンプル.png","label":"006_OCR_英語サンプル.png"},{"path":"practice/02_STAGE2_検索置換_OCR/007_OCR_日本語サンプル.png","label":"007_OCR_日本語サンプル.png"},{"path":"practice/02_STAGE2_検索置換_OCR/008_OCR_表サンプル.png","label":"008_OCR_表サンプル.png"}],"17":[{"path":"practice/02_STAGE2_検索置換_OCR/004_検索置換_英文.docx","label":"004_検索置換_英文.docx"}],"18":[{"path":"practice/02_STAGE2_検索置換_OCR/004_検索置換_英文.docx","label":"004_検索置換_英文.docx"}],"19":[{"path":"practice/01_STAGE1_PC操作/001_コピー＆ペースト練習.docx","label":"001_コピー＆ペースト練習.docx"}],"20":[{"path":"practice/新規Word文書.docx","label":"新規Word文書（空白）"}],"21":[{"path":"practice/02_STAGE2_検索置換_OCR/009_頻出指示文・コメント例.docx","label":"009_頻出指示文・コメント例.docx"}],"22":[{"path":"practice/02_STAGE2_検索置換_OCR/009_頻出指示文・コメント例.docx","label":"009_頻出指示文・コメント例.docx"}],"23":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/020_english_B1_01.docx","label":"020_english_B1_01.docx"}],"24":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/020_english_B1_01.docx","label":"020_english_B1_01.docx"}],"25":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/020_english_B1_01.docx","label":"020_english_B1_01.docx"}],"28":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/020_english_B1_01.docx","label":"020_english_B1_01.docx"}],"29":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/025_english_B2_01.docx","label":"025_english_B2_01.docx"}],"30":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/020_english_B1_01.docx","label":"020_english_B1_01.docx"}],"31":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/020_english_B1_01.docx","label":"020_english_B1_01.docx"}],"32":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/015_english_A2_01.docx","label":"015_english_A2_01.docx"}],"33":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/020_english_B1_01.docx","label":"020_english_B1_01.docx"}],"35":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/020_english_B1_01.docx","label":"020_english_B1_01.docx"}],"37":[{"path":"practice/groups/画像素材.zip","label":"画像素材（6枚）"}],"39":[{"path":"practice/04_STAGE4_画像PDF加工/075_ページ抽出用_10ページ.pdf","label":"075_ページ抽出用_10ページ.pdf"}],"40":[{"path":"practice/04_STAGE4_画像PDF加工/076_結合用_パートA.pdf","label":"076_結合用_パートA.pdf"},{"path":"practice/04_STAGE4_画像PDF加工/077_結合用_パートB.pdf","label":"077_結合用_パートB.pdf"}],"41":[{"path":"practice/groups/画像素材.zip","label":"画像素材（6枚）"}],"42":[{"path":"practice/groups/画像素材.zip","label":"画像素材（6枚）"}],"44":[{"path":"practice/04_STAGE4_画像PDF加工/080_文章比較_v1.docx","label":"080_文章比較_v1.docx"},{"path":"practice/04_STAGE4_画像PDF加工/081_文章比較_v2.docx","label":"081_文章比較_v2.docx"}],"45":[{"path":"practice/05_STAGE5_クイズ_音読/082_クイズ練習データ.xlsx","label":"082_クイズ練習データ.xlsx"}],"46":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/015_english_A2_01.docx","label":"015_english_A2_01.docx"}],"48":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/015_english_A2_01.docx","label":"015_english_A2_01.docx"},{"path":"practice/03_STAGE3_AI教材作成/02_日本語素材/030_convo_01.docx","label":"030_convo_01.docx"}],"53":[{"path":"practice/groups/英文素材_A1-B2.zip","label":"英文素材 A1〜B2（4ファイル）"},{"path":"practice/groups/日本語素材.zip","label":"日本語素材（3ファイル）"}],"54":[{"path":"practice/06_STAGE6_総合実践_保存先/授業プリント_編集用.docx","label":"授業プリント_編集用.docx"}],"57":[{"path":"practice/99_補足_Excel練習/087_ICT_QUEST_Excel_Practice.xlsx","label":"087_ICT_QUEST_Excel_Practice.xlsx"}],"58":[{"path":"practice/99_補足_Excel練習/087_ICT_QUEST_Excel_Practice.xlsx","label":"087_ICT_QUEST_Excel_Practice.xlsx"}],"59":[{"path":"practice/99_補足_Excel練習/087_ICT_QUEST_Excel_Practice.xlsx","label":"087_ICT_QUEST_Excel_Practice.xlsx"}],"60":[{"path":"practice/groups/未整理フォルダ練習用.zip","label":"未整理フォルダ練習用（12ファイル）"}],"61":[{"path":"practice/新規Word文書.docx","label":"新規Word文書（空白）"}],"62":[{"path":"practice/01_STAGE1_PC操作/002_段落並べ替え練習.docx","label":"002_段落並べ替え練習.docx"}],"63":[{"path":"practice/01_STAGE1_PC操作/001_コピー＆ペースト練習.docx","label":"001_コピー＆ペースト練習.docx"}],"65":[{"path":"practice/04_STAGE4_画像PDF加工/078_PowerPoint図形練習.pptx","label":"078_PowerPoint図形練習.pptx"}],"67":[{"path":"practice/99_補足_Excel練習/087_ICT_QUEST_Excel_Practice.xlsx","label":"087_ICT_QUEST_Excel_Practice.xlsx"}],"70":[{"path":"practice/03_STAGE3_AI教材作成/02_日本語素材/036_作文添削素材.docx","label":"036_作文添削素材.docx"}],"71":[{"path":"practice/03_STAGE3_AI教材作成/02_日本語素材/036_作文添削素材.docx","label":"036_作文添削素材.docx"}],"73":[{"path":"practice/groups/総合実践_保存先.zip","label":"保存用フォルダ（ひな形入り）"}],"75":[{"path":"practice/01_STAGE1_PC操作/001_コピー＆ペースト練習.docx","label":"001_コピー＆ペースト練習.docx"}],"76":[{"path":"practice/03_STAGE3_AI教材作成/02_日本語素材/030_convo_01.docx","label":"030_convo_01.docx"}],"77":[{"path":"practice/03_STAGE3_AI教材作成/01_英文素材_A1-B2/020_english_B1_01.docx","label":"020_english_B1_01.docx"}],"78":[{"path":"practice/03_STAGE3_AI教材作成/02_日本語素材/035_exp_01.docx","label":"035_exp_01.docx"}],"82":[{"path":"practice/04_STAGE4_画像PDF加工/078_PowerPoint図形練習.pptx","label":"078_PowerPoint図形練習.pptx"}],"83":[{"path":"practice/04_STAGE4_画像PDF加工/078_PowerPoint図形練習.pptx","label":"078_PowerPoint図形練習.pptx"}],"01":[{"path":"practice/01_STAGE1_PC操作/001_コピー＆ペースト練習.docx","label":"001_コピー＆ペースト練習.docx"}],"02":[{"path":"practice/01_STAGE1_PC操作/002_段落並べ替え練習.docx","label":"002_段落並べ替え練習.docx"}],"03":[{"path":"practice/01_STAGE1_PC操作/003_元に戻す練習.docx","label":"003_元に戻す練習.docx"}],"04":[{"path":"practice/groups/未整理フォルダ練習用.zip","label":"未整理フォルダ練習用（12ファイル）"}],"05":[{"path":"practice/groups/未整理フォルダ練習用.zip","label":"未整理フォルダ練習用（12ファイル）"}],"08":[{"path":"practice/groups/未整理フォルダ練習用.zip","label":"未整理フォルダ練習用（12ファイル）"}],"09":[{"path":"practice/groups/未整理フォルダ練習用.zip","label":"未整理フォルダ練習用（12ファイル）"}],"06":[{"path":"practice/新規Word文書.docx","label":"新規Word文書（空白）"}]};
+const qMaterialNotes={"10":"ダウンロードしたファイルを複製してから、コピーだけを削除してください。","12":"ZIPを右クリックし「すべて展開」を選びます。","15":"任意の画面を撮影し、空白のWord文書に貼り付けてください。","20":"Wordで新規作成しても練習できます。","26":"指定された前の課題で作成した成果物を使用します（新規ダウンロード不要）。","27":"指定された前の課題で作成した成果物を使用します（新規ダウンロード不要）。","34":"指定された前の課題で作成した成果物を使用します（新規ダウンロード不要）。","36":"指定された前の課題で作成した成果物を使用します（新規ダウンロード不要）。","38":"指定された前の課題で作成した成果物を使用します（新規ダウンロード不要）。","43":"指定された前の課題で作成した成果物を使用します（新規ダウンロード不要）。","45":"M26〜27の作成データを優先。下のExcelは予備教材です。","47":"指定された前の課題で作成した成果物を使用します（新規ダウンロード不要）。","51":"指定された前の課題で作成した成果物を使用します（新規ダウンロード不要）。","52":"指定された前の課題で作成した成果物を使用します（新規ダウンロード不要）。","53":"まだ使用していない素材をどちらか選びます。ZIPは展開してください。","54":"M37〜38で作成した画像・Stage 3の文章や問題と、このWordひな形を使用します。","55":"指定された前の課題で作成した成果物を使用します（新規ダウンロード不要）。","56":"指定された前の課題で作成した成果物を使用します（新規ダウンロード不要）。","61":"WordまたはPowerPointの新規画面で練習できます。","72":"指定された前の課題で作成した成果物を使用します（新規ダウンロード不要）。","73":"ZIPを展開し、研修中に作ったExcel・PDFを整理します。","06":"空白のWord文書を開くか、Wordで Ctrl＋N を押して開始します。"};
+const qMaterialStyle=el('style');
+qMaterialStyle.textContent=`
+.q-material-downloads{margin-top:8px;padding-top:8px;border-top:1px solid #dbe4ee;display:grid;gap:5px;min-width:0}
+.q-material-downloads .q-dl-title{font-size:.77rem;font-weight:850;color:#24425d}
+.q-dl-link{display:flex;align-items:center;gap:7px;min-width:0;padding:6px 8px;border:1px solid #c9d9e8;border-radius:7px;background:#f2f7fc;color:#174c81;text-decoration:none;font-weight:750;font-size:.77rem;line-height:1.35}
+.q-dl-link:hover{background:#e2effd;border-color:#7fa9d1;color:#103b67;text-decoration:none}
+.q-dl-link:focus-visible{outline:3px solid #8ec5fc;outline-offset:2px}
+.q-dl-link .q-dl-kind{flex:none;display:grid;place-items:center;min-width:32px;padding:3px 4px;border-radius:4px;background:#e0eefd;color:#1b5085;font-size:.63rem;font-weight:900}
+.q-dl-link[data-kind="Excel"] .q-dl-kind{background:#e0f3e8;color:#17623d}
+.q-dl-link[data-kind="PDF"] .q-dl-kind{background:#ffe8e5;color:#a1322b}
+.q-dl-link[data-kind="PPT"] .q-dl-kind{background:#ffebdc;color:#9d471b}
+.q-dl-link[data-kind="ZIP"] .q-dl-kind{background:#fff0cf;color:#875600}
+.q-dl-link .q-dl-name{flex:1;overflow-wrap:anywhere;min-width:0}
+.q-dl-link .q-dl-arrow{flex:none;font-size:.68rem;white-space:nowrap}
+.q-dl-note{color:#586b7d;font-size:.72rem;line-height:1.45;margin:2px 0}
+.q-practice-downloads{margin:0 0 8px;background:#fff;border:1px solid #d6e2ed;border-radius:9px;padding:8px 12px}
+.q-practice-downloads .q-material-downloads{border:0;margin:0;padding:0}
+.q-materials code{overflow-wrap:anywhere;white-space:normal}
+`;document.head.append(qMaterialStyle);
+function qDownloads(m){
+ const wrap=el('div','q-material-downloads');
+ const rows=qMaterialFiles[m.id]||[];
+ if(rows.length){
+  const heading=el('div','q-dl-title');heading.textContent='練習教材をダウンロード';wrap.append(heading);
+  for(const row of rows){
+   const name=row.path.split('/').pop(),ext=name.split('.').pop().toLowerCase(),kind=({docx:'Word',xlsx:'Excel',pptx:'PPT',pdf:'PDF',png:'画像',jpg:'画像',zip:'ZIP'})[ext]||'FILE';
+   const a=el('a','q-dl-link');a.href='./'+row.path.split('/').map(encodeURIComponent).join('/');a.download=name;a.dataset.kind=kind;a.setAttribute('aria-label',row.label+'をダウンロード');
+   const badge=el('span','q-dl-kind');badge.textContent=kind;
+   const label=el('span','q-dl-name');label.textContent=row.label;
+   const arrow=el('span','q-dl-arrow');arrow.textContent='↓ 保存';arrow.setAttribute('aria-hidden','true');a.append(badge,label,arrow);wrap.append(a);
+  }
+ }
+ const note=el('p','q-dl-note');
+ note.textContent=qMaterialNotes[m.id]||(rows.some(r=>r.path.endsWith('.zip'))?'ZIPを保存し、右クリック →「すべて展開」で使います。':rows.length?'保存したファイルを開いて練習します。':'指定された画面・ツールで練習します（ファイルのダウンロードは不要です）。');
+ wrap.append(note);return wrap;
+}
+
 const originalThumb=getMiniThumbSvg;
 getMiniThumbSvg=function(m){return qVisualData[m.id]?qFlow(m):originalThumb(m)};
 const qKeyRows=[
@@ -283,7 +324,7 @@ openMission=function(mid){
     }
     const materials=el('section','q-materials');
     if(infoChips[0])use.append(infoChips[0]);
-    if(infoChips[1])materials.append(infoChips[1]);
+    if(infoChips[1]){infoChips[1].append(qDownloads(m));materials.append(infoChips[1]);}
     left.append(use);const keyboard=qKeyboard(m);if(keyboard)right.append(keyboard);right.append(el('div','',qScene(m)),materials);overview.append(left,right);
     const practice=el('div','q-mission-panel q-practice-panel');
     const instructions=el('div','q-practice-heading','<h3>実際に操作してみよう</h3><span>まずは手順を見ながら練習できます。</span>');
@@ -294,7 +335,7 @@ openMission=function(mid){
     const actionTools=el('div','q-teach-tools');actionTools.append(zoomButton,simButton);
     // Separate external review link from the practice's action row.
     const externalLink=actions.querySelector('a');
-    const practiceVisual=el('div','q-practice-visual',qFlow(m));const practiceKeys=qKeyboard(m);if(practiceKeys)practiceVisual.append(practiceKeys);practiceVisual.append(el('div','',qScene(m)));practice.append(instructions,practiceVisual,actions,hint,answer);
+    const practiceVisual=el('div','q-practice-visual',qFlow(m));const practiceKeys=qKeyboard(m);if(practiceKeys)practiceVisual.append(practiceKeys);practiceVisual.append(el('div','',qScene(m)));practice.append(instructions);if(qMaterialFiles[m.id]){const downloads=el('section','q-practice-downloads');downloads.append(qDownloads(m));practice.append(downloads);}practice.append(practiceVisual,actions,hint,answer);
     if(prompt)practice.append(prompt);
     const related=el('div','q-mission-panel q-review-panel');
     if(examples){
